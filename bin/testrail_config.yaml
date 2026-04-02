@@ -1,0 +1,5 @@
+host: https://taxbeacon.testrail.io/
+project: Tax Beacon
+username: kanda-qa@tax-beacon.com
+password: 3r0e26Nj5.3aLuXIS8Ap
+title: Daily Regression TB2 (QA Env)

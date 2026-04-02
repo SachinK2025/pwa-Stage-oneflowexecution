@@ -1,0 +1,38 @@
+name: AutoTests on Stage(Regression)
+env:
+  LOCAL_TESTRAIL_RUN_TITLE: "RegressionTB2(StageEnv)"
+  PROJECT: "TaxBeacon"
+  PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sample_push]
+#  push:
+#    branches: [ "main" ]
+jobs:
+  run-stage-regression-tests:
+    runs-on: ubuntu-latest
+    env:
+      ENV_SELECT: "stage"
+    permissions:
+      contents: write
+    environment: stage
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: 'new_tb_qa_framework_stage'
+      - uses: actions/setup-java@v3
+        with:
+          distribution: "temurin"
+          java-version: '17'
+          cache: "maven"
+
+      - name: Set environment variables
+        shell: bash
+        run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
+          set -a
+          source .env
+          set +a
+          mvn clean test "-Dcucumber.filter.tags=@Regression"
+        continue-on-error: true

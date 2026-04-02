@@ -1,0 +1,76 @@
+name: AutoTests on Stage(Smoke)
+env:
+  LOCAL_TESTRAIL_RUN_TITLE: "DailySmokeTB2(StageEnv)"
+  PROJECT: "TaxBeacon"
+  PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+on:
+  workflow_dispatch:
+##  schedule:
+##    - cron: '0 1 * * *'
+jobs:
+  run-stage-regression-tests:
+    runs-on: ubuntu-latest
+    env:
+      ENV_SELECT: "stage"
+    permissions:
+      contents: write
+    environment: stage
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: 'new_tb_qa_framework_stage'
+      - uses: actions/setup-java@v3
+        with:
+          distribution: "temurin"
+          java-version: '17'
+          cache: "maven"
+
+      - name: Set environment variables
+        shell: bash
+        run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
+          set -a
+          source .env
+          set +a
+          mvn clean test "-Dcucumber.filter.tags=@Smoke"
+        continue-on-error: true
+
+#name: AutoTests on Stage(Smoke)
+#env:
+#  LOCAL_TESTRAIL_RUN_TITLE: "DailySmokeTB2(StageEnv)"
+#  PROJECT: "TaxBeacon"
+#on:
+#  workflow_dispatch:
+##  push:
+##    branches: [ "main" ]
+##  schedule:
+##    - cron: '0 1 * * *'
+#
+#jobs:
+#  run-daily-tests:
+#    runs-on: ubuntu-latest
+#    environment: ${{ github.ref_name == 'stage' && 'stage' || github.ref_name == 'main' && 'qa'}}
+#    steps:
+#      - uses: actions/checkout@v3
+#      - uses: actions/setup-java@v3
+#        with:
+#          distribution: "temurin"
+#          java-version: '17'
+#          cache: "maven"
+#      - shell: bash
+#        run: |
+#          echo "${{ secrets.ENV_FILE }}" > .env
+#          set -a
+#          source .env
+#          set +a
+#          mvn clean test "-Dcucumber.filter.tags=@Smoke"
+#        continue-on-error: true
+#
+#      - name: Sending Results to test Rail
+#        run: |
+#          pip install trcli
+#          echo "${{ secrets.ENV_FILE }}" > .env
+#          set -a
+#          source .env
+#          set +a
+#          trcli -n --config testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber.xml --suite-id=1 --run-id=319 --case-matcher=name

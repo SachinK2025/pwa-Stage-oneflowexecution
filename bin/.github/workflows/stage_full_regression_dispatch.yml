@@ -1,0 +1,100 @@
+name: AutoTests on Stage(FullRegression)
+env:
+  LOCAL_TESTRAIL_RUN_TITLE: "RegressionTB2(QAEnv)"
+  PROJECT: "TaxBeacon"
+  PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [sample_push]
+#  push:
+#    branches: [ "main" ]
+jobs:
+  run-stage-full-regression-tests:
+    runs-on: ubuntu-latest
+    env:
+      ENV_SELECT: "stage"
+    permissions:
+      contents: write
+    environment: stage
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: 'new_tb_qa_framework_stage'
+      - uses: actions/setup-java@v3
+        with:
+          distribution: "temurin"
+          java-version: '17'
+          cache: "maven"
+
+      - name: Set environment variables
+        shell: bash
+        run: |
+          echo "${{ secrets.ENV_FILE }}" > .env
+          set -a
+          source .env
+          set +a
+          mvn clean test "-Dcucumber.filter.tags=@FullRegression"
+        continue-on-error: true
+
+#name: Stage-test (fullRegresion)
+#env:
+#  LOCAL_TESTRAIL_RUN_TITLE: "FullRegressionTB2(StageEnv)"
+#  PROJECT: "TaxBeacon"
+#
+#on:
+#  workflow_dispatch:
+##  repository_dispatch:
+##    types: [sample_push]
+#
+#jobs:
+#  run-full-tests:
+#    runs-on: ubuntu-latest
+#    environment: stage
+#    # env:
+#    #   MY_SECRET: "${{ secrets.CONFIGPROPERTIES }}"
+#    steps:
+#      - uses: actions/checkout@v3
+#        with:
+#          ref: 'stage'
+#      - uses: actions/setup-java@v3
+#        with:
+#          distribution: "temurin"
+#          java-version: '17'
+#          cache: "maven"
+#      - shell: bash
+#      # - run: |
+#      #     echo "${MY_SECRET}" > ./configuration.properties
+#      #     cat ./configuration.properties
+#        # run: |
+#        #   echo "${{ secrets.ENV_FILE }}" > .env
+#        #   export $(grep -v '^#' .env | xargs -0)
+#        #   mvn clean test -Dbrowser="chromeHeadlessTest"
+#        run: |
+#          echo "${{ secrets.ENV_FILE }}" > .env
+#          set -a
+#          source .env
+#          set +a
+#          mvn clean test -Dbrowser="chromeHeadlessTest"
+#        continue-on-error: true
+#      - name: Sending Results to test Rail
+#        run: |
+#            pip install trcli
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber1.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber2.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber3.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber4.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber5.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber6.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber7.xml --suite-id=1 --run-id=310 --case-matcher=name
+#            trcli -n --config stage_testrail_config.yaml parse_junit -f target/cucumber-reports/Cucumber8.xml --suite-id=1 --run-id=310 --case-matcher=name
+#
+#      # - run: mvn package -DskipTests --file pom.xml
+#      # - run: mvn -B package --file pom.xml
+#
+#      # - name: Publish HTML report
+#      #   uses: actions/upload-artifact@v2
+#      #   with:
+#      #     name: cucumber-html-reports
+#      #     path: ${{ github.workspace }}\target\cucumber-reports
+

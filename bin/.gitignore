@@ -1,0 +1,38 @@
+/target
+/img.png
+/extentReport/report.html
+/build
+/allure-report
+/allure-report-full-tests
+/allure-report-stage
+src/test/resources/SampleDoc-Forward_Interactions_Strategist.doc
+src/test/resources/SampleDoc-Forward_Metrics_Designer.doc
+src/test/resources/SampleDoc-National_Operations_Strategist.doc
+
+
+### IntelliJ IDEA ###
+/.idea/compiler.xml
+/.idea/encodings.xml
+/.idea/jarRepositories.xml
+/.idea/misc.xml
+/.idea/vcs.xml
+/.idea/workspace.xml
+/.idea/libraries/
+/.idea
+Kanda.iml
+
+### Builds ###
+/build
+
+### Allure Results ###
+/allure-report-full-tests
+/allure-report-stage
+/allure-report
+
+src/test/resources/*.csv
+
+### Environments ###
+*.env
+
+
+
