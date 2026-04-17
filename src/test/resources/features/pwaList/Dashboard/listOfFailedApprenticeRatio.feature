@@ -42,7 +42,8 @@ Feature: Dashboard Failed Apprentice Ratio Verification
       | 9      | Journeyman Hours             |
       | 10     | Apprentice Ratio Hours       |
       | 11     | Unqualified Apprentice Hours |
-      | 12     | Short Payment                |
+     # | 12     | Short Payment                |
+  #currently after new changes Shortpayment removed
 
   Scenario: Dates in the Failed Apprentice Ratio table are sorted in ascending and descending order
     When Click 0 table header to sort element "project-failedapprenticeRatio-table-header"

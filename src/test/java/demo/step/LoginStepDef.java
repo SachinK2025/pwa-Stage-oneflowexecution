@@ -43,7 +43,8 @@ public class LoginStepDef {
     public void userIsOnTheLoginPageOfTaxBeaconSystem() {
 //        String baseUrl = EnvReader.getEnv("LOCAL_APPLICATION_BASE_URL");
      //   Selenide.open(baseUrl + "login");
-          Selenide.open("https://qa.ctitechnology.com/login");
+         // Selenide.open("https://qa.ctitechnology.com/login");// QA envirnment
+        Selenide.open("https://stage.ctitechnology.com/login");
      //   System.out.println("Opened URL for environment: " + baseUrl);
     }
 
@@ -77,7 +78,8 @@ public class LoginStepDef {
     @Then("Enter correct username")
     public void enter_correct_username() {
        // actions.input(loginPage.mCusernameInputBox.shouldBe(visible, Duration.ofSeconds(15)), EnvReader.getEnv("USERNAME"));
-    	 actions.input(loginPage.mCusernameInputBox.shouldBe(visible, Duration.ofSeconds(15)), "nakojwar@tax-beacon.com");
+    	// actions.input(loginPage.mCusernameInputBox.shouldBe(visible, Duration.ofSeconds(15)), "nakojwar@tax-beacon.com");//QA
+        actions.input(loginPage.mCusernameInputBox.shouldBe(visible, Duration.ofSeconds(15)), "nshah@tax-beacon.com");//stage
         actions.click(loginPage.mCusernameNextButton.shouldBe(clickable, Duration.ofSeconds(15)));
 
     }
@@ -85,7 +87,8 @@ public class LoginStepDef {
     @Then("Enter correct password")
     public void enter_correct_password() {
      //   actions.input(loginPage.mCpasswordInputBox.shouldBe(visible, Duration.ofSeconds(15)), EnvReader.getEnv("PASSWORD"));
-    	actions.input(loginPage.mCpasswordInputBox.shouldBe(visible, Duration.ofSeconds(15)), "Taxbeacon@12");
+    	actions.input(loginPage.mCpasswordInputBox.shouldBe(visible, Duration.ofSeconds(15)), "Taxbeacon@12");//QA
+        actions.input(loginPage.mCpasswordInputBox.shouldBe(visible, Duration.ofSeconds(15)), "Intel@2o259999");
     }
 
     @Then("Click on submit button")

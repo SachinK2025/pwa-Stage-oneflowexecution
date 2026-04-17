@@ -1,4 +1,4 @@
-@FullRegressions @listOfContractors
+@FullRegressions @listOfContractors #@OnlyThis
 Feature: list of Contractor
 
   Background: login

@@ -1,4 +1,4 @@
-@FullRegression
+@FullRegression #@OnlyThis
 Feature: Create project
   Background: login
     Given user is on the login page of Tax Beacon system
@@ -51,7 +51,7 @@ Feature: Create project
     Then Verify client team add member additional button is displayed
     Then Verify client team add role additional button is displayed
 
-
+  #@OnlyThis
   Scenario: Drop down values verification
     When Admin clicks on create a new project button
     When User pause for 1000
@@ -73,7 +73,7 @@ Feature: Create project
       | 0    | Client Manager     |
       | 1    | Client Sponsor     |
       | 2    | Client Team Member |
-
+  #@OnlyThis
   Scenario: Verify project period is entered not correct error
     When Admin clicks on create a new project button
     And Click on dropdown "program type"
@@ -226,7 +226,7 @@ Feature: Create project
     And User pause for 1000
     Then Verify project page appeared
 
-
+  #@OnlyThis
   Scenario: Cancelling with unsaved data - Back to creation mode Discard
     When Admin clicks on create a new project button
     And Click on dropdown "program type"

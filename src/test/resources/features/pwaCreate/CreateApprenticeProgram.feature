@@ -1,4 +1,4 @@
-@FullRegressions @CreateApprenticeProgram  @OnlyThis
+@FullRegressions @CreateApprenticeProgram  #@OnlyThis
 Feature: Apprentice Program functionality
 
   Background:
@@ -14,11 +14,17 @@ Feature: Apprentice Program functionality
     When User refresh page
     When Expend "Account Management" on side bar button
     When Click on "Accounts" on side bar button
-    When Admin enters value on search "One Flow Execution" on entities page
+    #When Admin enters value on search "One Flow Execution" on entities page
+    #QA Admin Account
+    When Admin enters value on search "Automation Testing" on entities page
+    #stage
     When User pause for 1000
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000326" on projects page
+    #Given Admin enters project value on search "P0000326" on projects page
+      #QA env given project  P0000326
+    Given Admin enters project value on search "P0000080" on projects page
+    #stage env given project  P0000080
     And Click on the searched project
     When Admin clicks on Apprentice Program submenu option
     And User pause for 1000
@@ -125,6 +131,7 @@ Feature: Apprentice Program functionality
     And Select "Apprentice Levels" tab
     Then Verify page details has label "Level Name 1 - [%]"
 
+
   Scenario: Creating and filling apprentice level in the Apprentice Program
     When Select Apprentice Program Id
     And Select "Apprentice Levels" tab
@@ -135,13 +142,14 @@ Feature: Apprentice Program functionality
     Then Verify Apprentice level is created
 
   # Created fringe benefit name senario
-
+  #@OnlyThis
   Scenario: User should be able to verify labels for creating Fringe Benefit Name
     When Select Apprentice Program Id
     And Select "Fringe Benefits" tab
-    Then Verify page details has label "Fringe Benefit Name 1 "
+    Then Verify page details has label "Fringe Benefit Name 1"
 
   #@Testings
+  #@OnlyThis
   Scenario: Creating and filling Fringe Benefit Name in the Apprentice Program
     When Select Apprentice Program Id
     And Select "Fringe Benefits" tab
@@ -149,6 +157,7 @@ Feature: Apprentice Program functionality
     And Click on create button on Fringe Benefit Name page
     When User pause for 1000
     Then Verify Fringe Benefit Name is created
+    When User pause for 2000
 
   # Create wage
 
@@ -160,7 +169,7 @@ Feature: Apprentice Program functionality
     And No job title are created, "No items to display" message should appear
 
   #@Testings
-
+  #@OnlyThis
   Scenario: User should be able to verify labels of add job title
     When Select Apprentice Program Id
     And Select "Wages" tab
@@ -210,7 +219,7 @@ Feature: Apprentice Program functionality
      Then verify pop up message "You are going to delete this Job Title. Proceed? Confirming the action will delete the Apprentice Program object from the system."
 
 
-  @Testq
+  @Testq #@OnlyThis
     Scenario: Delete add job title
       When Select Apprentice Program Id
       And Select "Wages" tab
@@ -233,7 +242,7 @@ Feature: Apprentice Program functionality
     Then Verify Upload button is on Upload Apprentice page
     Then Verify Cancel button is on Upload Apprentice page
 
-
+  #@OnlyThis
   Scenario: File Upload
     When Select Apprentice Program Id
     And Select "Primary Info" tab

@@ -1,4 +1,4 @@
-@FullRegression @CreateContractor
+@FullRegression @CreateContractor @OnlyThis
 Feature: Add Contractors in the project
 
   Background: login
@@ -18,12 +18,15 @@ Feature: Add Contractors in the project
     When User pause for 1000
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000612" on projects page
+    #Given Admin enters project value on search "P0000612" on projects page
+    #QA testing Given Project
+    Given Admin enters project value on search "P0000078" on projects page
+    #Stage testing Given Project
     Given Admin enters project value on search on projects page
     And Click on the searched project
     When Admin clicks on contractor submenu option
 
-  @OneFlowExecution
+  @OneFlowExecution #@OnlyThis
   Scenario: Verify User add contractor with valid details
     When Admin clicks on add contractor button
    And User pause for 1000
@@ -53,7 +56,7 @@ Feature: Add Contractors in the project
     And Enter year of date for start date "2025"
     And Enter "" website input box
     And Click on create button on contractor page
-    And User pause for 3000
+    And User pause for 5000
     Then Verify created contractor ID starts with "C"
 
 

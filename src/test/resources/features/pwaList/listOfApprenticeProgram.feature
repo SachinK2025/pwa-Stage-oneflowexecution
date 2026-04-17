@@ -1,4 +1,4 @@
-@FullRegressions @listOfApprenticeProgram
+@FullRegressions @listOfApprenticeProgram #@OnlyThis
 Feature: List of Apprentice Program
 
   Background:
@@ -14,11 +14,17 @@ Feature: List of Apprentice Program
     When User refresh page
     When Expend "Account Management" on side bar button
     When Click on "Accounts" on side bar button
-    When Admin enters value on search "One Flow Execution" on entities page
+    #When Admin enters value on search "One Flow Execution" on entities page
+    #QA
+    When Admin enters value on search "Automation Testing" on entities page
+    #stage
     When User pause for 1000
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000326" on projects page
+    #Given Admin enters project value on search "P0000326" on projects page
+    #QA
+    Given Admin enters project value on search "P0000080" on projects page
+    #stage
     And Click on the searched project
     When Admin clicks on Apprentice Program submenu option
     And User pause for 1000

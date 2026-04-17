@@ -1,4 +1,5 @@
-@FullRegression @editProjectTeam
+@FullRegression @editProjectTeam #@OnlyThis
+
 Feature: edit project team
   Background: login
     Given user is on the login page of Tax Beacon system
@@ -28,7 +29,8 @@ Feature: edit project team
     When Admin enters value on search "One Flow Execution" on entities page
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000330" on projects page
+    #Given Admin enters project value on search "P0000330" on projects page
+    Given Admin enters project value on search "P0000079" on projects page
     And Click on the searched project
     When Click on "Project Team" button nav bar on client accounts
     And Click on edit button on project team page
@@ -76,14 +78,14 @@ Feature: edit project team
     And Click on cancel button on edit project team
     And Click on Discard
     Then Verify project team page opened "Project Team"
-
+  #@OnlyThis
   Scenario: Verify roles error message
     When Click project team roles drop down
     And Select "Quality Control" roles value
     And Click on save button on edit project team
     Then Verify error message is shown "The Team Lead or a Project Manager must be assigned to the Project Team."
 
-  @Smoke @Regression
+  @Smoke @Regression #@OnlyThis
   Scenario: Editing Project Team
     When Click on edit project team member drop down
     When Select different "Project Team Member" option At index "1" than selected option from dropdown

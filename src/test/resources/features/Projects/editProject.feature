@@ -1,4 +1,4 @@
-@FullRegression @EditProj
+@FullRegression @EditProj #@OnlyThis
 Feature: edit project
   Background: login
     Given user is on the login page of Tax Beacon system
@@ -29,7 +29,10 @@ Feature: edit project
     When Admin enters value on search "One Flow Execution" on entities page
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000330" on projects page
+    #Given Admin enters project value on search "P0000330" on projects page
+        #QA environment Given steps
+    Given Admin enters project value on search "P0000079" on projects page
+    #Stage environment Given steps
 
     And Click on the searched project
 
@@ -58,6 +61,7 @@ Feature: edit project
     And Click on Discard
     Then Verify project details page opened "Project Details"
 
+  #@OnlyThis
   Scenario: Cancelling with unsaved data - - confirmation error pop-up
     And Click on edit button on project details page
     And Click on cross clear button on data from

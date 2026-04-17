@@ -1,4 +1,4 @@
-@FullRegression @CreateSubContractor
+@FullRegression @CreateSubContractor #@OnlyThis
 Feature: Add Sub Contractors in the project
 
   Background: login
@@ -18,7 +18,10 @@ Feature: Add Sub Contractors in the project
     When User pause for 1000
     When Select on client account
     When Click on "Projects" button nav bar on client accounts
-    Given Admin enters project value on search "P0000612" on projects page
+    #Given Admin enters project value on search "P0000612" on projects page
+      #QA testing Given Project
+    Given Admin enters project value on search "P0000078" on projects page
+    #Stage testing Given Project
     Given Admin enters project value on search on projects page
     And Click on the searched project
     When Admin clicks on contractor submenu option
@@ -45,7 +48,7 @@ Feature: Add Sub Contractors in the project
     Then Verify Create button is on add sub contractor page
     Then Verify Cancel button is on add sub contractor page
 
-  @OneFlowExecutions
+  @OneFlowExecutions #@OnlyThis
   Scenario: Verify User add subcontractor with valid details
     When Admin clicks on add sub contractor button
     And User pause for 1000
